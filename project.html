@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Your's Cart</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f3eee8;
+            --card: #fbf8f4;
+            --ink: #17645f;
+            --mute: #3d726e;
+            --gold: #17645f;
+            --pop: #ff6845;
+            --line: #17645f33;
+            --b1: #17645f;
+            --b2: #ff6845;
+            --b3: #0f3f3c;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 300 16px/1.5 Jost, sans-serif
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            z-index: 10
+        }
+
+        h1,
+        h2,
+        .brand,
+        .box b {
+            font-family: Marcellus, Georgia, serif;
+            font-weight: 400
+        }
+
+        button,
+        a {
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+            background: none;
+            border: 0;
+            text-decoration: none
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: -4px
+        }
+
+        /* HEADER */
+
+        header {
+            position: sticky;
+            top: calc(10px + env(safe-area-inset-top, 0px));
+            z-index: 5;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 10px 3vw;
+            padding: 0 14px;
+            border-radius: 99px;
+            background: var(--ink);
+            color: var(--bg);
+            box-shadow: 0 10px 30px #0004
+        }
+
+        header :focus-visible {
+            outline-color: var(--bg)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            white-space: nowrap
+        }
+
+        .brand svg {
+            width: 44px;
+            height: 44px;
+            color: var(--pop)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        nav a {
+            padding: 8px 14px
+        }
+
+        nav a:hover {
+            box-shadow: inset 0 -2px var(--pop)
+        }
+
+        .ico {
+            position: relative;
+            display: grid;
+            padding: 10px
+        }
+
+        .ico svg {
+            width: 24px;
+            height: 24px
+        }
+
+        .ico b {
+            position: absolute;
+            top: 1px;
+            right: 0;
+            min-width: 18px;
+            border-radius: 9px;
+            background: var(--pop);
+            color: #08201e;
+            font: 500 12px/18px Jost, sans-serif
+        }
+
+        /* MAIN */
+
+        main {
+            transition: opacity .28s, transform .28s
+        }
+
+        main.out {
+            opacity: 0;
+            transform: translateY(16px)
+        }
+
+        .boxes {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding: 0 4vw;
+            max-width: 1100px;
+            margin: auto
+        }
+
+        .box {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 24px;
+            min-height: 440px;
+            padding: 40px 6% 12px;
+            color: #f6ecd6;
+            box-shadow: 0 20px 40px #0007
+        }
+
+        .box::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #f3eee880;
+            pointer-events: none
+        }
+
+        .box div {
+            text-align: center
+        }
+
+        .box:nth-child(even) div {
+            order: 2
+        }
+
+        .box b {
+            display: block;
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            color: #f3eee8
+        }
+
+        .box span {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 10px 28px;
+            background: var(--pop);
+            color: #08201e;
+            font-weight: 500
+        }
+
+        .box:nth-child(2),
+        .box:nth-child(2) b {
+            color: #08201e
+        }
+
+        .box:nth-child(2) span {
+            background: #17645f;
+            color: #f3eee8
+        }
+
+        .box i {
+            justify-self: center;
+            align-self: end;
+            display: grid;
+            place-items: center;
+            width: min(100%, 290px);
+            height: 370px;
+            border: 1px solid #f3eee8;
+            border-bottom: 0;
+            border-radius: 999px 999px 0 0;
+            background: radial-gradient(60% 55% at 50% 45%, #fff3, transparent)
+        }
+
+        .box i svg {
+            width: 80%;
+            filter: drop-shadow(0 20px 14px #0009);
+            transition: transform .6s
+        }
+
+        .box:hover i svg {
+            transform: translateY(-10px) scale(1.06)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 52px 4vw 34px
+        }
+
+        .perks {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 860px;
+            margin: 40px auto 0;
+            padding: 0 4vw;
+            text-align: center
+        }
+
+        .perks div {
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 6px 16px 18px
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            margin-top: 48px;
+            padding: 24px 4vw 36px;
+            background: #0f3f3c;
+            color: #f3eee8;
+            border-top: 6px solid var(--pop)
+        }
+
+        .page {
+            padding: 32px 4vw 0;
+            max-width: 860px;
+            margin: auto
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem)
+        }
+
+        /* CATEGORY TABS */
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0 28px
+        }
+
+        .tabs a {
+            padding: 6px 18px;
+            border: 1px solid var(--line);
+            border-radius: 99px
+        }
+
+        .tabs a[aria-current] {
+            background: var(--pop);
+            border-color: var(--pop);
+            color: #08201e
+        }
+
+        /* PRODUCT CARDS */
+
+        .grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px
+        }
+
+        .card p {
+            color: var(--mute)
+        }
+
+        .card h2 {
+            margin: 0
+        }
+
+        .card .row {
+            flex-wrap: wrap
+        }
+
+        .card {
+            display: grid;
+            grid-template-columns: minmax(100px, 220px) 1fr;
+            gap: 16px;
+            align-items: center;
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 12px;
+            animation: up .5s both;
+            animation-delay: calc(var(--i)*60ms)
+        }
+
+        @keyframes up {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+        }
+
+        .art {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            border-radius: 999px 999px 0 0;
+            border: 1px solid #17645f33
+        }
+
+        .art svg {
+            width: 74%;
+            transition: transform .45s
+        }
+
+        .art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .45s
+        }
+
+        .card:hover .art svg {
+            transform: scale(1.12) rotate(-4deg)
+        }
+
+        .card:hover .art img {
+            transform: scale(1.06)
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin-top: 12px
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px
+        }
+
+        .btn {
+            border: 1px solid var(--pop);
+            background: var(--pop);
+            color: #08201e;
+            font-weight: 500;
+            padding: 7px 14px;
+            transition: .25s
+        }
+
+        .btn:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--bg)
+        }
+
+        /* CART DRAWER */
+
+        .shade {
+            position: fixed;
+            inset: 0;
+            background: #0009;
+            z-index: 20;
+            opacity: 0;
+            visibility: hidden;
+            transition: .35s
+        }
+
+        aside {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: min(340px, 88vw);
+            z-index: 21;
+            background: var(--card);
+            padding: calc(20px + env(safe-area-inset-top, 0px)) 24px calc(20px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(100%);
+            visibility: hidden;
+            transition: .4s;
+            overflow: auto
+        }
+
+        .open .shade {
+            opacity: 1;
+            visibility: visible
+        }
+
+        .open aside {
+            transform: none;
+            visibility: visible
+        }
+
+        .item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .item.row {
+            display: flex
+        }
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 0;
+            margin-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: var(--bg);
+            padding: 10px 20px;
+            z-index: 30;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            white-space: nowrap
+        }
+
+        .toast.on {
+            opacity: 1
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:700px) {
+            .box {
+                grid-template-columns: 1fr;
+                padding: 34px 24px 36px;
+                gap: 20px
+            }
+
+            .box i {
+                order: -1;
+                width: 74%;
+                height: 270px;
+                border-bottom: 1px solid #f3eee8
+            }
+
+            .box div,
+            .box:nth-child(even) div {
+                order: 0
+            }
+
+            .brand {
+                font-size: .9rem;
+                letter-spacing: .08em
+            }
+
+            nav a {
+                display: none
+            }
+        }
+
+        .hero>* {
+            animation: up .7s both
+        }
+
+        .hero p {
+            animation-delay: .2s
+        }
+
+        .hero h1::after {
+            content: "";
+            display: block;
+            width: 64px;
+            height: 4px;
+            margin: 10px auto 0;
+            background: var(--pop)
+        }
+
+        .box,
+        .perks div {
+            transition: opacity .8s, transform .8s
+        }
+
+        .wait {
+            opacity: 0;
+            transform: translateY(60px)
+        }
+
+        .box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(115deg, transparent 40%, #fff2 50%, transparent 60%) -120% 0/250% 100% no-repeat;
+            transition: background-position 1s
+        }
+
+        .box:hover::before {
+            background-position: 220% 0
+        }
+
+        .box span {
+            transition: letter-spacing .4s
+        }
+
+        .box:hover span {
+            letter-spacing: .08em
+        }
+
+        .box i svg {
+            animation: float 5s ease-in-out infinite
+        }
+
+        @keyframes float {
+            50% {
+                translate: 0 -12px
+            }
+        }
+
+        .ico.bump {
+            animation: bump .45s
+        }
+
+        @keyframes bump {
+            40% {
+                transform: scale(1.4)
+            }
+        }
+
+        .dot {
+            position: fixed;
+            z-index: 40;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ff6845;
+            box-shadow: 0 0 12px #ff684599;
+            pointer-events: none
+        }
+
+        .box {
+            border-radius: 110px 28px
+        }
+
+        .box:nth-child(even) {
+            border-radius: 28px 110px
+        }
+
+        .box::before {
+            border-radius: inherit
+        }
+
+        .box::after {
+            border-radius: 98px 16px
+        }
+
+        .box:nth-child(even)::after {
+            border-radius: 16px 98px
+        }
+
+        .card,
+        .perks div {
+            border-radius: 24px
+        }
+
+        @media(max-width:700px) {
+            .box {
+                border-radius: 80px 24px
+            }
+
+            .box:nth-child(even) {
+                border-radius: 24px 80px
+            }
+
+            .box::after {
+                border-radius: 68px 12px
+            }
+
+            .box:nth-child(even)::after {
+                border-radius: 12px 68px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                animation: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SVG ICONS -->
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fff" />
+            <stop offset=".5" stop-color="#f3eee8" />
+            <stop offset="1" stop-color="#ddd2c3" />
+        </linearGradient>
+
+        <symbol id="clothes" viewBox="0 0 100 100">
+            <path fill="url(#g)" d="M36 8h28l19 9 10 47-14 4-4-23 2 47H23l2-47-4 23-14-4 10-47z" />
+            <path fill="#0f3f3c" d="M36 8h28L50 54z" />
+            <path fill="#ff6845" d="m50 16-4 5 4 26 4-26z" />
+            <path fill="none" stroke="#17645f" stroke-width="1.5"
+                d="M36 8l-5 22 8 3-4 5 15 18 15-18-4-5 8-3-5-22M50 56v36M30 72h12M58 72h12" />
+            <circle cx="55" cy="65" r="2" fill="#17645f" />
+            <circle cx="55" cy="77" r="2" fill="#17645f" />
+        </symbol>
+
+        <symbol id="shoes" viewBox="0 0 100 100">
+            <path fill="url(#g)" d="M8 38q7-8 15-3 10 12 25 2l15 17q8 6 20 7 11 3 10 14H7q-3-20 1-37z" />
+            <path fill="#cbbba6" d="M7 75h86v6q-1 3-5 3H36v-4H24v4H9q-2 0-2-3z" />
+            <path fill="none" stroke="#17645f" stroke-width="1.6"
+                d="M23 35q1 22-10 40M72 61q-8 4-6 14M47 41l-8 7M53 48l-8 7M59 54l-8 7M40 39l22 22" />
+        </symbol>
+
+        <symbol id="watches" viewBox="0 0 100 100">
+            <path fill="url(#g)" d="m34 32 5-30h22l5 30zM34 68l5 30h22l5-30z" />
+            <rect x="76" y="45" width="7" height="10" rx="2" fill="url(#g)" />
+            <circle cx="50" cy="50" r="28" fill="url(#g)" stroke="#17645f" />
+            <circle cx="50" cy="50" r="22" fill="#0f3f3c" />
+            <path fill="none" stroke="#f3eee8" stroke-width="2" d="M50 31v5M69 50h-5M50 69v-5M31 50h5" />
+            <path fill="none" stroke="#fff6da" stroke-width="2.5" stroke-linecap="round" d="M50 37v13l10 6" />
+            <path stroke="#ff6845" stroke-width="1.3" d="M50 54V31">
+                <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="60s"
+                    repeatCount="indefinite" />
+            </path>
+        </symbol>
+    </svg>
+
+    <!-- HEADER -->
+
+    <header>
+        <a class="brand" href="#home">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="24" cy="24" r="22.5" />
+                <circle cx="24" cy="24" r="19" stroke-width=".7" />
+                <path d="M13 19h22l-2 18H15zM18 19c0-12 12-12 12 0M20 24l4 5 4-5M24 29v5" />
+            </svg>
+            Your's Cart
+        </a>
+
+        <nav>
+            <a href="#clothes">Clothes</a>
+            <a href="#shoes">Shoes</a>
+            <a href="#watches">Watches</a>
+
+            <button class="ico" data-act="cart" aria-label="Open cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01" />
+                </svg>
+                <b id="count">0</b>
+            </button>
+
+            <button class="ico" data-act="menu" aria-label="Open menu">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                    <path d="M4 7h16M4 12h16M9 17h11" />
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- MAIN WEBSITE CONTENT -->
+
+    <main id="main"></main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h2>Your's Cart</h2>
+        <p>Clothes, shoes and watches.<br>Contact: add your email and phone here</p>
+    </footer>
+
+    <!-- CART AND MENU -->
+
+    <div id="layer">
+        <div class="shade" data-act="close"></div>
+        <aside id="drawer"></aside>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- JAVASCRIPT STARTS HERE -->
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        const shop = {
+            clothes: ["Clothes", [
+                ["Linen shirt", 2499, "Light and breathable for warm days."],
+                ["Wool blazer", 7999, "A sharp layer for work and evenings."],
+                ["Silk dress", 5499, "Soft drape for special occasions."],
+                ["Cotton tee", 999, "An everyday basic."],
+                ["Denim jacket", 3799, "Goes over almost anything."],
+                ["Cashmere sweater", 6499, "Warm without the weight."]
+            ]],
+
+            shoes: ["Shoes", [
+                ["Leather loafers", 4999, "Slip on and look put together."],
+                ["White sneakers", 3499, "Clean and easy to pair."],
+                ["Chelsea boots", 6999, "Elastic sides, neat shape."],
+                ["Oxford formals", 5799, "For meetings and weddings."],
+                ["Running shoes", 4299, "Cushioned for daily runs."],
+                ["Suede derbies", 5299, "Smart with a relaxed finish."]
+            ]],
+
+            watches: ["Watches", [
+                ["Classic gold", 12999, "A timeless dress watch."],
+                ["Midnight chrono", 15499, "Dark dial with stopwatch."],
+                ["Slim leather", 8999, "Thin case, leather strap."],
+                ["Steel diver", 17999, "Sturdy steel with a bold dial."],
+                ["Rose dial", 10499, "A warm rose-toned face."],
+                ["Heritage automatic", 24999, "Self-winding, vintage style."]
+            ]]
+        };
+
+        const tints = [
+            ["var(--b1)"],
+            ["var(--b2)"],
+            ["var(--b3)"],
+            ["var(--b1)"],
+            ["var(--b2)"],
+            ["var(--b3)"]
+        ];
+
+        // PRODUCT PHOTOS
+
+        const photos = {
+            clothes: [
+                "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=85"
+            ],
+
+            shoes: [
+                "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=85"
+            ],
+
+            watches: [
+                "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1509048191080-d2e7d3f2a2f1?auto=format&fit=crop&w=700&q=85",
+                "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=85"
+            ]
+        };
+
+        const icon = c =>
+            `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#${c}"/></svg>`;
+
+        const money = n => "₹" + n.toLocaleString("en-IN");
+
+        // CART DATA
+
+        let bag = {};
+
+        try {
+            bag = JSON.parse(localStorage.getItem("bag")) || {};
+        } catch (e) { }
+
+        const item = k => {
+            const [c, i] = k.split("-");
+            return shop[c][1][i];
+        };
+
+        function count() {
+            $("count").textContent =
+                Object.values(bag).reduce((a, b) => a + b, 0);
+
+            try {
+                localStorage.setItem("bag", JSON.stringify(bag));
+            } catch (e) { }
+        }
+
+        // PRODUCT CARD
+
+        const card = (c, i, d) => {
+            const [n, p, t] = shop[c][1][i];
+
+            return `
+                <article class="card" style="--i:${d}">
+                    <div class="art">
+                        <img src="${photos[c][i]}" alt="${n}" loading="lazy">
+                    </div>
+
+                    <div>
+                        <h2>${n}</h2>
+                        <p>${t}</p>
+
+                        <div class="row">
+                            <span>${money(p)}</span>
+                            <button class="btn" data-add="${c}-${i}">
+                                Add to cart
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        };
+
+        // DISPLAY HOME AND CATEGORY PAGES
+
+        function render() {
+            const c = location.hash.slice(1);
+
+            if (!shop[c]) {
+                $("main").innerHTML = `
+                    <section class="hero">
+                        <h1>Dress well, step well, keep time</h1>
+                        <p>Clothes, shoes and watches, all in one cart.</p>
+                    </section>
+
+                    <div class="boxes">
+                        ${Object.keys(shop).map((k, i) => `
+                            <a class="box" href="#${k}" style="background:var(--b${i + 1})">
+                                <div>
+                                    <b>${shop[k][0]}</b>
+
+                                    <p>
+                                        ${[
+                        "Tailoring and occasion wear",
+                        "Leather, suede and sport",
+                        "Dress, sport and automatic"
+                    ][i]}
+                                    </p>
+
+                                    <span>Shop ${k}</span>
+                                </div>
+
+                                <i>${icon(k)}</i>
+                            </a>
+                        `).join("")}
+                    </div>
+
+                    <div class="page">
+                        <h1>Our picks</h1>
+                        <br>
+
+                        <div class="grid">
+                            ${Object.keys(shop).map((k, d) => card(k, d, d)).join("")}
+                        </div>
+                    </div>
+
+                    <div class="perks">
+                        ${[
+                        ["Free delivery", "On orders above ₹1,999"],
+                        ["Easy returns", "Within 7 days of delivery"],
+                        ["Cash on delivery", "Pay when your order arrives"]
+                    ].map(([a, b]) => `
+                            <div>
+                                <h2>${a}</h2>
+                                <p>${b}</p>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+            }
+
+            else {
+                $("main").innerHTML = `
+                    <div class="page">
+                        <h1>${shop[c][0]}</h1>
+
+                        <div class="tabs">
+                            <a href="#home">Home</a>
+
+                            ${Object.keys(shop).map(k => `
+                                <a href="#${k}" ${k == c ? 'aria-current="page"' : ''}>
+                                    ${shop[k][0]}
+                                </a>
+                            `).join("")}
+                        </div>
+
+                        <div class="grid">
+                            ${shop[c][1].map((x, i) => card(c, i, i)).join("")}
+                        </div>
+                    </div>
+                `;
+            }
+
+            scrollTo(0, 0);
+            reveal();
+        }
+
+        // SCROLL ANIMATION
+
+        const io = new IntersectionObserver(
+            es => es.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.remove("wait");
+                    io.unobserve(e.target);
+                }
+            }),
+            { threshold: .15 }
+        );
+
+        function reveal() {
+            document.querySelectorAll(".box,.perks div").forEach(el => {
+                el.classList.add("wait");
+                io.observe(el);
+            });
+        }
+
+        // ADD TO CART ANIMATION
+
+        function fly(btn) {
+            if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+
+            const a = btn.getBoundingClientRect();
+            const cart = $("count").parentNode;
+            const b = cart.getBoundingClientRect();
+            const d = document.createElement("i");
+
+            const left = a.left + a.width / 2;
+            const x = b.left + b.width / 2 - left;
+            const y = b.top + b.height / 2 - a.top;
+
+            d.className = "dot";
+            d.style.left = left + "px";
+            d.style.top = a.top + "px";
+
+            document.body.append(d);
+
+            d.animate([
+                { transform: "none" },
+                {
+                    transform: `translate(${x / 2}px,${Math.min(y, 0) - 60}px) scale(1.3)`
+                },
+                {
+                    transform: `translate(${x}px,${y}px) scale(.4)`
+                }
+            ], {
+                duration: 750,
+                easing: "ease-in-out"
+            }).onfinish = () => {
+                d.remove();
+                cart.classList.remove("bump");
+                void cart.offsetWidth;
+                cart.classList.add("bump");
+            };
+        }
+
+        // CART AND MENU DRAWER
+
+        function drawer(type) {
+            let h = `
+                <div class="row">
+                    <h2>${type == "cart" ? "Your cart" : "Menu"}</h2>
+                    <button class="btn" data-act="close">Close</button>
+                </div>
+            `;
+
+            if (type == "menu") {
+                h += [
+                    ["home", "Home"],
+                    ["clothes", "Clothes"],
+                    ["shoes", "Shoes"],
+                    ["watches", "Watches"]
+                ].map(([k, n]) => `
+                    <a class="item" href="#${k}" data-act="close">${n}</a>
+                `).join("");
+
+                h += '<button class="item" data-act="cart">My cart</button>';
+
+                h += [
+                    "My account",
+                    "My orders",
+                    "Help and contact"
+                ].map(n => `
+                    <button class="item" data-act="soon">${n}</button>
+                `).join("");
+            }
+
+            else {
+                const keys = Object.keys(bag);
+
+                h += keys.length
+                    ? keys.map(k => `
+                        <div class="item row">
+                            <span>
+                                ${item(k)[0]} × ${bag[k]}<br>
+                                ${money(item(k)[1] * bag[k])}
+                            </span>
+
+                            <button class="btn" data-remove="${k}">
+                                Remove
+                            </button>
+                        </div>
+                    `).join("") +
+
+                    `
+                        <div class="row">
+                            <h2>
+                                Total ${money(
+                        keys.reduce(
+                            (s, k) => s + item(k)[1] * bag[k],
+                            0
+                        )
+                    )}
+                            </h2>
+                        </div>
+
+                        <div class="row">
+                            <button class="btn" data-act="pay">
+                                Checkout
+                            </button>
+                        </div>
+                    `
+
+                    : '<p class="item">Your cart is empty. Add something you like.</p>';
+            }
+
+            $("drawer").innerHTML = h;
+            $("layer").className = "open";
+        }
+
+        // TOAST MESSAGE
+
+        let timer;
+
+        function toast(t) {
+            $("toast").textContent = t;
+            $("toast").className = "toast on";
+
+            clearTimeout(timer);
+
+            timer = setTimeout(() => {
+                $("toast").className = "toast";
+            }, 1800);
+        }
+
+        const close = () => $("layer").className = "";
+
+        // CLICK EVENTS
+
+        addEventListener("click", e => {
+            const t = e.target.closest("[data-act],[data-add],[data-remove]");
+
+            if (!t) return;
+
+            const { act, add, remove } = t.dataset;
+
+            if (add) {
+                bag[add] = (bag[add] || 0) + 1;
+
+                count();
+                fly(t);
+                toast(item(add)[0] + " added to cart");
+            }
+
+            if (remove) {
+                delete bag[remove];
+
+                count();
+                drawer("cart");
+            }
+
+            if (act == "menu" || act == "cart") {
+                drawer(act);
+            }
+
+            if (act == "close") {
+                close();
+            }
+
+            if (act == "soon") {
+                toast("Coming soon");
+            }
+
+            if (act == "pay") {
+                toast("Payment isn’t connected yet");
+            }
+        });
+
+        // ESCAPE KEY CLOSES DRAWER
+
+        addEventListener("keydown", e => {
+            if (e.key == "Escape") close();
+        });
+
+        // SAME-TAB PAGE NAVIGATION
+
+        addEventListener("hashchange", () => {
+            close();
+
+            $("main").className = "out";
+
+            setTimeout(() => {
+                render();
+                $("main").className = "";
+            }, 280);
+        });
+
+        // START WEBSITE
+
+        count();
+        render();
+
+    </script>
+
+</body>
+
+</html>
